@@ -1,44 +1,29 @@
 import React from "react";
-import { Button } from "@mui/material";
+import { Link } from "react-router-dom";
 import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import SchoolIcon from "@mui/icons-material/School";
-import { useNavigate } from "react-router-dom";
-import "./style.css";
+import "./Login.css";
 
 const Login = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="login-page">
       <h2 className="login-title">Choose Login Type</h2>
       <div className="login-options">
-        <Button
-          variant="contained"
-          startIcon={<AdminPanelSettingsIcon />}
-          className="login-btn"
-          onClick={() => navigate("/admin-login")}
-        >
+        <Link to="/admin-login" className="login-btn admin-btn">
+          <AdminPanelSettingsIcon />
           Admin Login
-        </Button>
+        </Link>
 
-        <Button
-          variant="contained"
-          startIcon={<MenuBookIcon />}
-          className="login-btn"
-          onClick={() => navigate("/teacher-login")}
-        >
+        <Link to="/teacher-login" className="login-btn teacher-btn">
+          <MenuBookIcon />
           Teacher Login
-        </Button>
+        </Link>
 
-        <Button
-          variant="contained"
-          startIcon={<SchoolIcon />}
-          className="login-btn"
-          onClick={() => navigate("/student-login")}
-        >
+        <Link to="/student-login" className="login-btn student-btn">
+          <SchoolIcon />
           Student Login
-        </Button>
+        </Link>
       </div>
     </div>
   );

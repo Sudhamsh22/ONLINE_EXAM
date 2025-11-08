@@ -1,0 +1,65 @@
+/* src/shared/Sidebar.css */
+
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #343a40; /* Dark background */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100%;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+}
+
+.sidebar-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #495057; /* Separator */
+  text-align: center;
+}
+
+.sidebar-brand {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1; /* Pushes footer down */
+}
+
+.sidebar-link {
+  color: #adb5bd; /* Lighter text for links */
+  text-decoration: none;
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-link:hover {
+  background-color: #495057; /* Hover background */
+  color: white;
+}
+
+.sidebar-footer {
+  padding-top: 1rem;
+  border-top: 1px solid #495057; /* Separator */
+}
+
+.main-content {
+  margin-left: 250px; /* Same as sidebar width */
+  padding: 2rem;
+  flex-grow: 1;
+  overflow-y: auto; /* Allow scrolling if content overflows */
+}

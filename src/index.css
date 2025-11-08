@@ -1,21 +1,22 @@
 /* ===== Global tokens & base ===== */
 :root {
-  /* Brand palette */
-  --brand-700: #1d2366;
-  --brand-600: #232a7a;
-  --brand-500: #3b6cff;
-  --brand-400: #7aa2ff;
-  --brand-300: #94b4ff;
+  /* New Vibrant Palette */
+  --brand-primary: #007BFF;  /* A strong, vibrant blue */
+  --brand-secondary: #FFC107; /* A warm, inviting yellow */
+  --accent-cool: #17A2B8;      /* A cool, modern teal */
+  --accent-warm: #FD7E14;      /* A vibrant orange for highlights */
 
-  --accent-500: #22c1c3;
+  --status-success: #28A745;
+  --status-warning: #FFC107;
+  --status-error: #DC3545;
 
   /* Text & surfaces */
-  --text-strong: #f7f9ff;
-  --text: rgba(255, 255, 255, 0.92);
-  --text-dim: #b8c1ff;
-  --surface-0: #0c1027;
-  --surface-1: #0d1330;
-  --surface-2: #0b1a3a;
+  --text-strong: #FFFFFF;
+  --text: rgba(255, 255, 255, 0.9);
+  --text-dim: #AAB8C2;
+  --surface-0: #121212; /* A very dark, near-black for depth */
+  --surface-1: #1E1E1E; /* The main background color */
+  --surface-2: #282828; /* A slightly lighter surface for cards and panels */
 
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -40,9 +41,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  /* A more subtle gradient with the new palette */
   background:
-    radial-gradient(1200px 800px at 80% 10%, rgba(59,108,255,0.18), transparent 60%),
-    radial-gradient(900px 600px at 15% 85%, rgba(34,193,195,0.16), transparent 60%),
+    radial-gradient(1200px 800px at 80% 10%, rgba(0, 123, 255, 0.1), transparent 60%),
+    radial-gradient(900px 600px at 15% 85%, rgba(23, 162, 184, 0.1), transparent 60%),
     linear-gradient(120deg, var(--surface-0) 0%, var(--surface-1) 40%, var(--surface-2) 100%);
   color: var(--text);
 }
@@ -55,79 +57,102 @@ p  { margin: 0.5em 0; }
 /* Links */
 a {
   font-weight: 600;
-  color: var(--brand-400);
+  color: var(--brand-primary);
   text-decoration: none;
   transition: color .2s ease, text-decoration-color .2s ease;
-  text-underline-offset: 2px;
+  text-underline-offset: 4px; /* Increased offset for a more modern look */
 }
-a:hover { color: var(--brand-300); text-decoration: underline; }
+a:hover {
+  color: var(--accent-warm);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-warm);
+}
 
 /* Buttons – keep neutral defaults so component styles can enhance further */
 button, .btn-reset {
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.14);
-  padding: 0.6em 1.1em;
+  border-radius: 16px; /* Increased border-radius for a more rounded look */
+  border: 1px solid transparent; /* Start with a transparent border */
+  padding: 0.6em 1.2em; /* Adjusted padding */
   font-size: 1rem;
   font-weight: 600;
   font-family: inherit;
-  background-color: rgba(255,255,255,0.04);
-  color: var(--text);
+  background-color: var(--brand-primary);
+  color: var(--text-strong);
   cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, border-color .2s ease, background .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 button:hover, .btn-reset:hover {
-  border-color: rgba(122,162,255,0.5);
-  background-color: rgba(255,255,255,0.06);
-  transform: translateY(-1px);
+  background-color: #0069D9; /* A slightly darker shade of primary blue on hover */
+  transform: translateY(-2px); /* A more pronounced lift */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
-button:active, .btn-reset:active { transform: translateY(0); }
+button:active, .btn-reset:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
 button:focus, button:focus-visible,
 .btn-reset:focus, .btn-reset:focus-visible {
-  outline: 3px solid var(--brand-400);
+  outline: 4px auto -webkit-focus-ring-color;
   outline-offset: 2px;
 }
 
 /* Cards (optional utility if you use generic cards elsewhere) */
 .card {
-  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(8, 12, 33, 0.35);
-  backdrop-filter: saturate(140%) blur(10px);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface-1));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px; /* A bit more rounded */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 /* Containers */
 .container {
-  width: min(1100px, 92vw);
+  width: min(1200px, 90vw); /* Wider container */
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
 }
 
-/* Light theme */
+/* Light theme - I will keep this for now but with the new palette */
 @media (prefers-color-scheme: light) {
   :root {
-    --text-strong: #0c1130;
-    --text: #213547;
-    --text-dim: #4a5a9a;
-    --surface-0: #eef2ff;
-    --surface-1: #f8fbff;
-    --surface-2: #ffffff;
+    --text-strong: #000000;
+    --text: #212529;
+    --text-dim: #6C757D;
+    --surface-0: #FFFFFF;
+    --surface-1: #F8F9FA;
+    --surface-2: #E9ECEF;
   }
   body {
     background:
-      radial-gradient(1200px 800px at 80% 10%, rgba(59,108,255,0.12), transparent 60%),
-      radial-gradient(900px 600px at 15% 85%, rgba(34,193,195,0.12), transparent 60%),
-      linear-gradient(120deg, var(--surface-1) 0%, var(--surface-2) 60%, #fdfdff 100%);
+      radial-gradient(1200px 800px at 80% 10%, rgba(0, 123, 255, 0.05), transparent 60%),
+      radial-gradient(900px 600px at 15% 85%, rgba(253, 126, 20, 0.05), transparent 60%),
+      var(--surface-1);
     color: var(--text);
   }
-  a:hover { color: #747bff; }
+  a:hover { color: var(--accent-warm); }
   button, .btn-reset {
-    background-color: #f7f8ff;
-    border-color: rgba(13, 24, 63, 0.08);
+    background-color: var(--brand-primary);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  button:hover, .btn-reset:hover {
+    background-color: #0069D9;
   }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Adding a subtle animation for elements */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out forwards;
 }

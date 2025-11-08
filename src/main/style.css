@@ -2,69 +2,111 @@
 .home-container {
   text-align: center;
   padding: 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
 }
 
 .hero-title {
-  font-size: 2.5rem;
-  font-weight: bold;
+  font-size: clamp(2.8rem, 6vw, 4rem); /* Larger and responsive title */
+  font-weight: 800; /* Bolder */
   margin-bottom: 1rem;
+  color: var(--text-strong);
+  animation: slideInFromTop 0.8s ease-out forwards;
 }
 
 .hero-subtitle {
-  font-size: 1.2rem;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
   margin-bottom: 3rem;
-  color: #333;
+  color: var(--text-dim);
+  max-width: 600px;
+  animation: slideInFromBottom 0.8s ease-out 0.3s forwards;
+  opacity: 0; /* Start hidden for animation */
 }
 
-/* Single Login Button */
+/* Hero Button - Extending base button */
 .hero-btn {
-  display: inline-block;
-  padding: 0.8rem 2rem;
+  /* It already has base styles from index.css */
+  padding: 0.9rem 2.2rem;
   font-size: 1.1rem;
-  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-image: linear-gradient(to right, #007BFF, #00BFFF); /* Gradient background */
+  border: none;
   color: white;
-  background-color: black;
-  border-radius: 10px;
-  text-decoration: none;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px 0 rgba(0, 123, 255, 0.5); /* Subtle shadow */
+  animation: popIn 0.6s ease-out 0.8s forwards;
+  opacity: 0; /* Start hidden for animation */
 }
 
 .hero-btn:hover {
-  background-color: #333;
-  transform: translateY(-3px);
+  background-image: linear-gradient(to right, #0056b3, #007BFF); /* Darker gradient on hover */
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6); /* Enhanced shadow */
+  transform: translateY(-4px) scale(1.05); /* A bit more lift and scaling */
 }
+
 
 /* Login Page */
 .login-page {
   text-align: center;
   padding: 5rem 2rem;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .login-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: black !important; /* FORCED COLOR */
+  animation: slideInFromTop 0.8s ease-out forwards;
 }
 
 .login-options {
   display: flex;
   justify-content: center;
-  gap: 2rem;
+  gap: 2.5rem; /* Increased gap */
   flex-wrap: wrap;
+  animation: popIn 0.6s ease-out 0.8s forwards;
+  opacity: 0;
+  animation-fill-mode: forwards;
 }
 
+/* Login buttons now have a distinct style from hero */
 .login-btn {
-  font-weight: bold;
-  background-color: black !important;
-  color: white !important;
-  padding: 0.8rem 1.5rem !important;
-  border-radius: 8px !important;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2) !important;
-  transition: transform 0.2s ease-in-out !important;
+  background-color: #1976d2 !important; /* FORCED BLUE */
+  color: white !important; /* FORCED WHITE TEXT */
+  border: 1px solid #1976d2 !important;
+  padding: 0.8rem 2rem !important;
+  transition: all 0.3s ease !important;
 }
 
 .login-btn:hover {
-  background-color: #333 !important;
-  transform: translateY(-3px);
+  background-color: #0d47a1 !important; /* FORCED DARKER BLUE */
+  color: white !important; /* FORCED WHITE TEXT */
+  border-color: #0d47a1 !important;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Keyframe animations for professional feel */
+@keyframes slideInFromTop {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInFromBottom {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  80% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
