@@ -1,0 +1,133 @@
+/* ===== Global tokens & base ===== */
+:root {
+  /* Brand palette */
+  --brand-700: #1d2366;
+  --brand-600: #232a7a;
+  --brand-500: #3b6cff;
+  --brand-400: #7aa2ff;
+  --brand-300: #94b4ff;
+
+  --accent-500: #22c1c3;
+
+  /* Text & surfaces */
+  --text-strong: #f7f9ff;
+  --text: rgba(255, 255, 255, 0.92);
+  --text-dim: #b8c1ff;
+  --surface-0: #0c1027;
+  --surface-1: #0d1330;
+  --surface-2: #0b1a3a;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: var(--text);
+  background-color: var(--surface-1);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prefer a subtle gradient for app background; page sections can override */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  /* Remove the global flex centering so pages control their own layout */
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 800px at 80% 10%, rgba(59,108,255,0.18), transparent 60%),
+    radial-gradient(900px 600px at 15% 85%, rgba(34,193,195,0.16), transparent 60%),
+    linear-gradient(120deg, var(--surface-0) 0%, var(--surface-1) 40%, var(--surface-2) 100%);
+  color: var(--text);
+}
+
+/* Typography */
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0.2em 0; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0.6em 0 0.3em; }
+p  { margin: 0.5em 0; }
+
+/* Links */
+a {
+  font-weight: 600;
+  color: var(--brand-400);
+  text-decoration: none;
+  transition: color .2s ease, text-decoration-color .2s ease;
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--brand-300); text-decoration: underline; }
+
+/* Buttons – keep neutral defaults so component styles can enhance further */
+button, .btn-reset {
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 0.6em 1.1em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: rgba(255,255,255,0.04);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .2s ease, background .2s ease;
+}
+button:hover, .btn-reset:hover {
+  border-color: rgba(122,162,255,0.5);
+  background-color: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+button:active, .btn-reset:active { transform: translateY(0); }
+button:focus, button:focus-visible,
+.btn-reset:focus, .btn-reset:focus-visible {
+  outline: 3px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+/* Cards (optional utility if you use generic cards elsewhere) */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(8, 12, 33, 0.35);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+/* Containers */
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Light theme */
+@media (prefers-color-scheme: light) {
+  :root {
+    --text-strong: #0c1130;
+    --text: #213547;
+    --text-dim: #4a5a9a;
+    --surface-0: #eef2ff;
+    --surface-1: #f8fbff;
+    --surface-2: #ffffff;
+  }
+  body {
+    background:
+      radial-gradient(1200px 800px at 80% 10%, rgba(59,108,255,0.12), transparent 60%),
+      radial-gradient(900px 600px at 15% 85%, rgba(34,193,195,0.12), transparent 60%),
+      linear-gradient(120deg, var(--surface-1) 0%, var(--surface-2) 60%, #fdfdff 100%);
+    color: var(--text);
+  }
+  a:hover { color: #747bff; }
+  button, .btn-reset {
+    background-color: #f7f8ff;
+    border-color: rgba(13, 24, 63, 0.08);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
